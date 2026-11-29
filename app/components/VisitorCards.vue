@@ -54,7 +54,7 @@ onMounted(() => {
   <div class="guestbook-part">
     <SectionHeading>Leave your Solid card</SectionHeading>
     <p>
-      Have a <a href="https://solidproject.org/TR/protocol">Solid pod</a>? Leave your WebID and your card goes up below, read straight from your pod.
+      Have a <a href="https://solidproject.org/TR/protocol" target="_blank">Solid pod</a>? Leave your WebID and your card goes up below, read straight from your pod.
       I only keep the address, so what the card says stays yours to change.
     </p>
 
@@ -89,7 +89,7 @@ onMounted(() => {
     <ul v-if="visitors.length" ref="wall" class="card-grid card-wall">
       <li v-for="visitor in visitors" :key="visitor.webid">
         <!-- the link is what shows until the card has loaded, and all that shows without JavaScript -->
-        <solid-vcard-card :profile="visitor.webid"><a :href="visitor.webid" rel="nofollow ugc">{{ visitor.name }}</a></solid-vcard-card>
+        <solid-vcard-card :profile="visitor.webid"><a :href="visitor.webid" target="_blank" rel="nofollow ugc">{{ visitor.name }}</a></solid-vcard-card>
       </li>
     </ul>
     <p v-else ref="wall" class="muted">No cards yet. Yours could be the first.</p>
