@@ -74,7 +74,6 @@ export const projects: Project[] = [
       'An app for keeping track of how much alcohol you drink, with a social side: you can see how much your friends had, too.',
       'One codebase for the web and Android, built with Ionic, Vue and Capacitor.',
     ],
-    href: 'https://github.com/artvandervennet/bobber',
     tags: ['Ionic', 'Vue', 'Capacitor'],
     credits: [kilian, ' and I came up with the idea together.'],
   },
