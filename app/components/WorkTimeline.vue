@@ -25,7 +25,7 @@ const entries = timeline.toReversed()
         <span v-else class="when">{{ entry.when }}</span>
         <SectionHeading>{{ entry.title }}</SectionHeading>
         <p v-for="(line, i) in entry.text" :key="i"><GapText :text="line" /></p>
-        <p v-if="entry.link"><a :href="entry.link.href">{{ entry.link.label }}</a></p>
+        <p v-if="entry.link"><a :href="entry.link.href" target="_blank">{{ entry.link.label }}</a></p>
       </li>
     </ol>
   </art-gitflow>

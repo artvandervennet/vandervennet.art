@@ -59,7 +59,7 @@ async function send() {
   <div class="guestbook-part">
     <SectionHeading>Webmentions</SectionHeading>
     <p>
-      Wrote something that links to this page? If your site sends <a href="https://www.w3.org/TR/webmention/">webmentions</a>, it is probably here already.
+      Wrote something that links to this page? If your site sends <a href="https://www.w3.org/TR/webmention/" target="_blank">webmentions</a>, it is probably here already.
       If it doesn’t, paste the address of your post and I’ll go and read it.
     </p>
 
@@ -99,7 +99,7 @@ async function send() {
       </span>
       <span>
         <template v-for="(nod, i) in nods" :key="nod.source">
-          <a :href="nod.source" rel="nofollow ugc">{{ nod.author.name }}</a> {{ verbs[nod.type] }}<template v-if="i < nods.length - 1">, </template>
+          <a :href="nod.source" target="_blank" rel="nofollow ugc">{{ nod.author.name }}</a> {{ verbs[nod.type] }}<template v-if="i < nods.length - 1">, </template>
         </template>.
       </span>
     </p>
@@ -110,7 +110,7 @@ async function send() {
         <span v-else class="face" aria-hidden="true">{{ initial(mention.author.name) }}</span>
         <div>
           <p class="who">
-            <a v-if="mention.author.url" :href="mention.author.url" rel="nofollow ugc">{{ mention.author.name }}</a>
+            <a v-if="mention.author.url" :href="mention.author.url" target="_blank" rel="nofollow ugc">{{ mention.author.name }}</a>
             <template v-else>{{ mention.author.name }}</template>
             {{ verbs[mention.type] }}
             <time v-if="formatDate(mention.published ?? mention.receivedAt)" :datetime="mention.published ?? mention.receivedAt">
@@ -118,7 +118,7 @@ async function send() {
             </time>
           </p>
           <blockquote v-if="mention.content" :cite="mention.source">{{ mention.content }}</blockquote>
-          <p class="where"><a :href="mention.source" rel="nofollow ugc">{{ mention.title ?? mention.source }}</a></p>
+          <p class="where"><a :href="mention.source" target="_blank" rel="nofollow ugc">{{ mention.title ?? mention.source }}</a></p>
         </div>
       </li>
     </ol>

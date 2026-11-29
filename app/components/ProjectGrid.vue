@@ -27,7 +27,7 @@ provideHeadingScope();
         <p v-if="project.credits" class="credits">
           <template v-for="(part, i) in project.credits" :key="i">
             <template v-if="typeof part === 'string'">{{ part }}</template>
-            <a v-else :href="part.href">{{ part.name }}</a>
+            <a v-else :href="part.href" target="_blank">{{ part.name }}</a>
           </template>
         </p>
         <div class="tapes">
