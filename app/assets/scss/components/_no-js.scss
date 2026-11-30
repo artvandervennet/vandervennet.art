@@ -1,0 +1,17 @@
+@use '@vandervennet/gesso/scss' as *;
+
+// The line nuxt.config.ts puts first in <body>, shown only by a browser that runs no scripts.
+// It is in the deep paint like the header under it, in that paint's accent (the yellow ochre),
+// so the strip stands apart from the header.
+//
+// Not in a layer like the rest of the site's styles: Gesso colours a [data-paint] element
+// outside its layers, and a rule in a layer can't repaint it.
+.no-js {
+  display: block;
+  padding: space(3) token(gutter);
+  background: role(accent);
+  color: role(on-accent);
+  font-weight: weight(medium);
+  text-align: center;
+  text-wrap: balance;
+}

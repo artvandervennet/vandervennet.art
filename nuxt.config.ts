@@ -43,6 +43,19 @@ export default defineNuxtConfig({
             "try { const s = localStorage.getItem('gesso-scheme'); if (s) { document.documentElement.dataset.scheme = s; document.querySelector('meta[name=\"color-scheme\"]').content = s === 'auto' ? 'light dark' : s; } } catch {}",
         },
       ],
+      // The server sends the whole page and the guestbook's forms post without JavaScript, but
+      // Gesso's components draw themselves in the browser. This line says what is missing. It
+      // is first in <body>, above the header, on the error page too (.no-js in _no-js.scss).
+      noscript: [
+        {
+          key: 'no-js',
+          class: 'no-js',
+          'data-paint': 'deep',
+          textContent:
+            'JavaScript is off, so the light and dark switch, the git graph and the painted details are missing. Everything else is here, and the guestbook still works.',
+          tagPosition: 'bodyOpen',
+        },
+      ],
     },
   },
 
