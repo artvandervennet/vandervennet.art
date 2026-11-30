@@ -29,8 +29,10 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         // Tells the browser before any CSS arrives that the page has both schemes, so the
-        // canvas, scrollbars and form controls start out in the visitor's scheme.
-        { name: 'color-scheme', content: 'light dark' },
+        // canvas, scrollbars and form controls start out in the visitor's scheme. The priority
+        // puts it right after the viewport: Nuxt sorts a script ahead of an ordinary meta tag,
+        // and the script below has to find this one.
+        { name: 'color-scheme', content: 'light dark', tagPriority: -14 },
         // Lets Chrome scale 1rem with the text size set in the phone's settings. Everything is
         // sized in rem, so the page grows with it. Browsers that don't know it ignore it.
         { name: 'text-scale', content: 'scale' },
