@@ -11,3 +11,6 @@ dist
 !.env.example
 
 .deploy.lock
+
+# Vim's swap files
+*.swp
