@@ -87,20 +87,22 @@ It checks that this site really links to that page, finds where the other site t
 
 The site runs on the Raspberry Pi, under pm2, behind the Cloudflare Tunnel. It deploys itself, but only releases: tags named `vMAJOR.MINOR.PATCH`, not `main`. A timer on the Pi asks GitHub once a minute for the newest release, and if it isn't live yet, checks it out, builds and reloads. GitHub never has to reach the Pi. A tag with more after the version, such as `v1.2.0-rc.1`, is never deployed.
 
-To make a release, on your own machine with `main` committed and pushed and the GitHub CLI logged in:
+Releases are made with [Changesets](https://changesets.dev). A change that belongs in the changelog comes with a changeset:
 
 ```sh
-deploy/release.sh patch    # v1.2.3 to v1.2.4: fixes
-deploy/release.sh minor    # v1.2.3 to v1.3.0: something new
-deploy/release.sh major    # v1.2.3 to v2.0.0: a bigger change
+pnpm changeset
 ```
 
-It puts the commits since the last release on top of `CHANGELOG.md` and asks before it goes on, so you can change the wording there first. Then it commits the changelog, tags `main`, pushes both and makes a release page on GitHub that says what the changelog says. The first release names its version: `deploy/release.sh v1.0.0`. To take a release back, delete it with its tag (`gh release delete v1.2.4 --cleanup-tag`): the Pi deploys the newest release that is left.
+It asks whether the change is a patch (a fix), a minor (something new) or a major (a bigger change), and for a sentence about it. It writes both to a file in `.changeset/`: commit that file with the change.
+
+While `main` has changesets, the Release workflow (`.github/workflows/release.yml`) keeps a pull request named "Version Packages" open. It sets the next version in `package.json`, moves the sentences into `CHANGELOG.md` and deletes the files. Merging that pull request is the release: the workflow tags the merge `vMAJOR.MINOR.PATCH` and makes a release page on GitHub with the new part of the changelog. The Pi deploys it within a few minutes.
+
+To take a release back, delete it with its tag (`gh release delete v1.2.4 --cleanup-tag`): the Pi deploys the newest release that is left. Until the fix is released, push nothing to `main` without a changeset: `package.json` still names the version you took back, and the workflow would tag it again.
 
 | File | What |
 |---|---|
 | `deploy/deploy.sh` | The deploy: fetch, stop if the newest release is live, otherwise check it out, install, build and reload pm2. `--force` rebuilds anyway. |
-| `deploy/release.sh` | Makes a release, on your own machine. |
+| `.github/workflows/release.yml` | Keeps the "Version Packages" pull request up to date, and tags the release when it is merged. |
 | `deploy/ecosystem.config.cjs` | How pm2 runs the site. |
 | `deploy/portfolio-deploy.service`, `.timer` | systemd user units that run the script every minute. |
 | `deploy/env.example` | The settings file, to copy to `~/.config/vandervennet.art.env` on the Pi. |
