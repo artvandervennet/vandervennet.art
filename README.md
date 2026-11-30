@@ -95,7 +95,7 @@ deploy/release.sh minor    # v1.2.3 to v1.3.0: something new
 deploy/release.sh major    # v1.2.3 to v2.0.0: a bigger change
 ```
 
-It lists the commits since the last release and asks before it tags `main`, pushes the tag and makes a release page on GitHub. The first release names its version: `deploy/release.sh v1.0.0`. To take a release back, delete it with its tag (`gh release delete v1.2.4 --cleanup-tag`): the Pi deploys the newest release that is left.
+It puts the commits since the last release on top of `CHANGELOG.md` and asks before it goes on, so you can change the wording there first. Then it commits the changelog, tags `main`, pushes both and makes a release page on GitHub that says what the changelog says. The first release names its version: `deploy/release.sh v1.0.0`. To take a release back, delete it with its tag (`gh release delete v1.2.4 --cleanup-tag`): the Pi deploys the newest release that is left.
 
 | File | What |
 |---|---|
