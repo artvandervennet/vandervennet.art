@@ -1,6 +1,6 @@
 {
   "name": "vandervennet-art",
-  "version": "0.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "The portfolio of Art Van der Vennet, painted with Gesso.",
@@ -11,7 +11,8 @@
     "preview": "node .output/server/index.mjs",
     "typecheck": "nuxt typecheck",
     "postinstall": "nuxt prepare",
-    "start": "node .output/server/index.mjs"
+    "start": "node .output/server/index.mjs",
+    "changeset": "changeset"
   },
   "dependencies": {
     "@inrupt/solid-client": "^4.0.0",
@@ -23,6 +24,7 @@
     "vue-router": "^5.5.1"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.1.0",
     "sass-embedded": "^1.108.2",
     "typescript": "^5.9.0",
     "vue-tsc": "^3.0.0"
