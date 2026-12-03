@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+### Minor Changes
+
+- 611c5b7: Put the pun on the name in two headings: the timeline is now "Art history" and the projects are "Works of Art".
+
+### Patch Changes
+
+- 5479459: Use Gesso 1.10.2. What changed: https://github.com/artvandervennet/gesso/blob/v1.10.2/CHANGELOG.md
+
 ## 1.1.3
 
 ### Patch Changes
