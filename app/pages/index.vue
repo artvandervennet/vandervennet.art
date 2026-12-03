@@ -16,7 +16,7 @@
 
       <PageSection
         id="work"
-        title="What I’ve done so far"
+        title="Art history"
         intro="My timeline as a git graph, newest first."
         paint="2"
       >
@@ -25,7 +25,7 @@
 
       <PageSection
         id="projects"
-        title="Things I’ve built"
+        title="Works of Art"
         intro="A few projects I’m happy to put my name on."
         paint="3"
       >
