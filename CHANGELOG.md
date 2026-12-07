@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+### Patch Changes
+
+- 7a4d365: Use Gesso 1.10.4. What changed: https://github.com/artvandervennet/gesso/blob/v1.10.4/CHANGELOG.md
+
 ## 1.2.1
 
 ### Patch Changes
