@@ -78,7 +78,7 @@ onMounted(() => {
           :aria-invalid="error ? 'true' : 'false'"
         >
         <!-- aria-disabled, not disabled: a disabled button drops the focus it had when pressed -->
-        <art-button><button type="submit" :aria-disabled="sending ? 'true' : undefined">{{ sending ? 'Reading your profile…' : 'Leave my card' }}</button></art-button>
+        <artui-button><button type="submit" :aria-disabled="sending ? 'true' : undefined">{{ sending ? 'Reading your profile…' : 'Leave my card' }}</button></artui-button>
       </div>
       <!-- Both are always in the page, empty until there is something to say: a screen reader
            announces a live region whose text changes, not one that appears. -->

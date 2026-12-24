@@ -11,6 +11,6 @@ import { site } from '~/data/site'
       Something not quite right, or something missing?
       <a :href="site.newIssue" target="_blank">Open an issue on GitHub</a>.
     </p>
-    <art-signature :year="site.year" animate>{{ site.name }}</art-signature>
+    <p class="signature" :data-year="String(site.year).slice(-2)" data-animate><span>Signed: {{ site.name }}, {{ site.year }}</span></p>
   </PageSection>
 </template>

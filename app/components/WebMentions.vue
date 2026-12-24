@@ -83,7 +83,7 @@ async function send() {
           :aria-invalid="error ? 'true' : 'false'"
         >
         <!-- aria-disabled, not disabled: a disabled button drops the focus it had when pressed -->
-        <art-button><button type="submit" :aria-disabled="sending ? 'true' : undefined">{{ sending ? 'Reading your post…' : 'Send webmention' }}</button></art-button>
+        <artui-button><button type="submit" :aria-disabled="sending ? 'true' : undefined">{{ sending ? 'Reading your post…' : 'Send webmention' }}</button></artui-button>
       </div>
       <!-- always in the page, empty until there is something to say (see VisitorCards.vue) -->
       <p id="mention-error" class="form-message" role="alert">{{ error }}</p>

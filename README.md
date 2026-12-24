@@ -19,7 +19,8 @@ pnpm typecheck
 | `app/data/` | Everything the page says: `site.ts`, `timeline.ts`, `projects.ts`, `interests.ts`. |
 | `app/components/` | One component per part of the page. `PageSection` is a painted band; `SectionHeading` renders a heading at the level its nesting adds up to. |
 | `app/composables/useHeadingLevel.ts` | Heading levels computed from nesting, standing in for the HTML `headingoffset` attribute until Chrome ships it. |
-| `app/plugins/gesso.client.ts` | Loads Gesso's custom elements after hydration. |
+| `app/plugins/artui.client.ts` | Loads artui's custom elements in the browser. |
+| `app/components/ui/`, `app/lib/artui/` | artui's controls, copied in as source by its CLI (`components.json`). |
 | `app/app.vue` | The head for search engines and link previews: title, description, canonical URL, Open Graph, and the JSON-LD for the person and the site. |
 | `server/routes/robots.txt.ts`, `sitemap.xml.ts` | `/robots.txt` and `/sitemap.xml`. Add a page's path to the sitemap when the site gets one. |
 | `app/assets/scss/` | Only what is particular to this site: the project tags, the guestbook, the contact block. |
@@ -27,7 +28,7 @@ pnpm typecheck
 
 ## What comes from Gesso
 
-Nearly all of the look. Gesso's `fonts.css`, `core.css`, `base.css`, `layout.css` and `themes/studio.css` load first (see `nuxt.config.ts`), and the page uses Gesso's layout classes directly: `.band`, `.inner`, `.hero`, `.section` with its pinned title column, `.card`, `.card-grid`, `.page-footer`. The header, the drips, the timeline, the cards and the buttons are Gesso's custom elements.
+Nearly all of the look. Gesso's `fonts.css`, `core.css`, `base.css`, `layout.css`, `decor.css`, `artui.css` and `themes/studio.css` load first (see `nuxt.config.ts`), and the page uses Gesso's layout classes directly: `.band`, `.inner`, `.hero`, `.section` with its pinned title column, `.card`, `.card-grid`, `.page-footer`. The buttons, the navigation, the scheme switch and the linked cards are [artui](https://github.com/artvandervennet/artui)'s custom elements in Gesso's skin (`artui.css`). The drips, the brushstroke, the tape and the signature are classes from `decor.css`. Two functions of Gesso's do what needs a script: `paintHeader()` repaints the header as the page scrolls, and `paintGitflow()` draws the timeline's git graph.
 
 The site's own SCSS uses Gesso's Sass kit (`@use '@vandervennet/gesso/scss' as *`): tokens as functions that fail the build on a wrong name, and mixins for breakpoints and cascade layers. It sits in one layer, `site.components`, declared after Gesso's, so it overrides by layer order.
 
@@ -36,7 +37,7 @@ The site's own SCSS uses Gesso's Sass kit (`@use '@vandervennet/gesso/scss' as *
 Used where both Chrome and Firefox ship it:
 
 - Cascade layers, subgrid, `:has()`, `color-mix()`, range media queries, `text-wrap`, the individual `scale` property.
-- In Gesso: OKLCH gradients for the header's repaint, `::part()` for the featured project card.
+- In Gesso: OKLCH gradients for the header's repaint, CSS masks for the drips, the brushstroke and the signature.
 
 ## The guestbook
 
