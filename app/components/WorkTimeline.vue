@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { paintGitflow } from '@vandervennet/gesso/components/gitflow.js'
 import { timeline } from '~/data/timeline'
 
 // Entries sit one level below the section title.
@@ -7,11 +8,20 @@ provideHeadingScope()
 // The data is kept oldest first, which is the order you add to it. A git graph reads newest
 // first, so the list is reversed here.
 const entries = timeline.toReversed()
+
+// paintGitflow() adds the graph and the branch names to the list, so it waits until Vue has
+// hydrated the list the server sent.
+const graph = useTemplateRef<HTMLElement>('graph')
+let stopPainting: (() => void) | undefined
+onMounted(() => {
+  if (graph.value) stopPainting = paintGitflow(graph.value, { seed: 'art', newestFirst: true })
+})
+onBeforeUnmount(() => stopPainting?.())
 </script>
 
 <template>
-  <!-- An ordinary ordered list. <art-gitflow> paints the branches beside it once it loads. -->
-  <art-gitflow class="timeline" seed="art" newest-first>
+  <!-- An ordinary ordered list. paintGitflow() paints the branches beside it once it is mounted. -->
+  <div ref="graph" class="gitflow timeline">
     <ol>
       <li
         v-for="entry in entries"
@@ -28,5 +38,5 @@ const entries = timeline.toReversed()
         <p v-if="entry.link"><a :href="entry.link.href" target="_blank">{{ entry.link.label }}</a></p>
       </li>
     </ol>
-  </art-gitflow>
+  </div>
 </template>

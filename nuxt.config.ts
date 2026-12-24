@@ -3,29 +3,37 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   devtools: { enabled: true },
 
-  // Order matters: Gesso's fonts, core tokens, base styles, page layout and this site's theme
-  // (Studio), then the site's own styles on top.
+  // Order matters: Gesso's fonts, core tokens, base styles, page layout and painted decoration,
+  // then artui's controls with Gesso's skin for them after, this site's theme (Studio), and the
+  // site's own styles on top.
   css: [
     '@vandervennet/gesso/fonts.css',
     '@vandervennet/gesso/core.css',
     '@vandervennet/gesso/base.css',
     '@vandervennet/gesso/layout.css',
+    '@vandervennet/gesso/decor.css',
+    '~/lib/artui/artui-tokens.css',
+    '~/components/ui/button.css',
+    '~/components/ui/card.css',
+    '~/components/ui/nav.css',
+    '~/components/ui/scheme.css',
+    '@vandervennet/gesso/artui.css',
     '@vandervennet/gesso/themes/studio.css',
     '~/assets/scss/main.scss',
   ],
 
   vue: {
     compilerOptions: {
-      // Gesso's components and the Solid vCard card are native custom elements, not Vue components.
-      isCustomElement: (tag) => tag.startsWith('art-') || tag === 'solid-vcard-card',
+      // artui's controls and the Solid vCard card are native custom elements, not Vue components.
+      isCustomElement: (tag) => tag.startsWith('artui-') || tag === 'solid-vcard-card',
     },
   },
 
   app: {
     head: {
-      // data-scheme: light, dark, or "auto" to follow the visitor's system. <art-scheme> in the
-      // header changes it and remembers the choice.
-      htmlAttrs: { lang: 'en', 'data-theme': 'studio', 'data-scheme': 'auto' },
+      // data-scheme, which says light, dark or the visitor's system, is not here: the server
+      // alone writes it (plugins/scheme.server.ts).
+      htmlAttrs: { lang: 'en', 'data-theme': 'studio' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         // Tells the browser before any CSS arrives that the page has both schemes, so the
@@ -46,7 +54,7 @@ export default defineNuxtConfig({
         },
       ],
       // The server sends the whole page and the guestbook's forms post without JavaScript, but
-      // Gesso's components draw themselves in the browser. This line says what is missing. It
+      // the scheme switch and the git graph need a script. This line says what is missing. It
       // is first in <body>, above the header, on the error page too (.no-js in _no-js.scss).
       noscript: [
         {
@@ -54,7 +62,7 @@ export default defineNuxtConfig({
           class: 'no-js',
           'data-paint': 'deep',
           textContent:
-            'JavaScript is off, so the light and dark switch, the git graph and the painted details are missing. Everything else is here, and the guestbook still works.',
+            'JavaScript is off, so the light and dark switch and the git graph are missing. Everything else is here, and the guestbook still works.',
           tagPosition: 'bodyOpen',
         },
       ],
