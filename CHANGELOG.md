@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0
+
+### Minor Changes
+
+- bf9de0b: The site's header menu, buttons, scheme switch and cards are now [artui](https://github.com/artvandervennet/artui) components painted by Gesso 2, which no longer has elements of its own. The pages look and work as before; the drips, tape and brushstrokes are new drawings.
+
+### Patch Changes
+
+- 6081343: Use Gesso 2.0.0. What changed: https://github.com/artvandervennet/gesso/blob/v2.0.0/CHANGELOG.md
+- 9126151: The year in the footer's signature now turns over at New Year. It was read once when the server started, so it stayed on the old year until the next restart.
+
 ## 1.2.2
 
 ### Patch Changes
