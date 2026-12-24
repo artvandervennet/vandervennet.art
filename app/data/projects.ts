@@ -29,11 +29,11 @@ export const projects: Project[] = [
     id: 'artui',
     title: 'Artui',
     text: [
-      'A React component library that complains when you build something inaccessible: as a TypeScript error where it can, as a runtime warning where it cannot.',
-      'It comes with a shadcn-style CLI and an MCP server, so AI coding assistants know the components too. This was my bachelor’s thesis.',
+      'A component library that complains when you build something inaccessible. The components are custom elements, so they work in plain HTML and in any framework. In React and Vue a missing alt text or heading level is a TypeScript error. Everywhere else the element turns red while you develop and names the WCAG rule you broke.',
+      'It comes with a shadcn-style CLI that copies the components into your project, and an MCP server, so AI coding assistants know them too. It began as my bachelor’s thesis, as a React library.',
     ],
     href: 'https://artui.vandervennet.art',
-    tags: ['React', 'TypeScript', 'Accessibility'],
+    tags: ['Web components', 'TypeScript', 'Accessibility'],
     credits: ['Under the great mentorship of ', bart, '.'],
   },
   {
