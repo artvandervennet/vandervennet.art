@@ -16,7 +16,6 @@ export const site = {
   // Where a fault in this site is reported: GitHub's page for a new issue in its repo.
   newIssue: "https://github.com/artvandervennet/vandervennet.art/issues/new/choose",
   linkedin: "https://www.linkedin.com/in/art-van-der-vennet-8a9944267/",
-  year: new Date().getFullYear(),
 } as const;
 
 export interface NavItem {

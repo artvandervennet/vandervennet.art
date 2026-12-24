@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
+
+// Read on every render, not once when the server starts: the signature turns with the year.
+const year = new Date().getFullYear()
 </script>
 
 <template>
@@ -11,6 +14,6 @@ import { site } from '~/data/site'
       Something not quite right, or something missing?
       <a :href="site.newIssue" target="_blank">Open an issue on GitHub</a>.
     </p>
-    <p class="signature" :data-year="String(site.year).slice(-2)" data-animate><span>Signed: {{ site.name }}, {{ site.year }}</span></p>
+    <p class="signature" :data-year="String(year).slice(-2)" data-animate><span>Signed: {{ site.name }}, {{ year }}</span></p>
   </PageSection>
 </template>
