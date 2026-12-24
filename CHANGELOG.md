@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+### Patch Changes
+
+- a54c6bf: The Artui card says what Artui is today: custom elements for plain HTML and any framework, with a typed layer for React and Vue.
+
 ## 1.3.0
 
 ### Minor Changes
