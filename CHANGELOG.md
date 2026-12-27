@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2
+
+### Patch Changes
+
+- d4a4fa4: Use Gesso 2.1.0. What changed: https://github.com/artvandervennet/gesso/blob/v2.1.0/CHANGELOG.md
+
 ## 1.3.1
 
 ### Patch Changes
